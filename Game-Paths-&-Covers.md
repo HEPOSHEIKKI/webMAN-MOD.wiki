@@ -1,0 +1,303 @@
+# Game Paths
+
+The following table lists the standard paths scanned by webMAN MOD for listing the different content types supported.
+
+The ISO directories support a single level of subdirectories, including subdirectories on NET directories. Read special notes below.
+
+> IMPORTANT: The number of games listed per category (PS3, PS2, PS1, etc.) is limited by the plugin memory configuration. Approximately 100 games per each 64KB allocated. Check the [plugin memory usage](https://github.com/aldostools/webMAN-MOD/wiki/~-Plugin-Memory-Usage) section for more details about the different memory profiles in /setup.ps3
+
+/dev_ms, /dev_cf, /dev_sd are also supported on phat models where it says /dev_usb***
+```
+The GAMES and GAMEZ directories are for PS3 games with decrypted files extracted from BD (aka Jailbreak folders)
+
+The GAMEI directory is for PSN game files extracted from a PKG. Name the directories as TITLE ID or Content ID.
+```
+prepISO (formerly known prepNTFS) adds support for content stored on NTFS, ext2/ext3 and exFAT devices.
+
+<table>
+<tr><td>Content Type<td>Path</tr>
+<tr><td><b>PS3</b><br>
+*.ISO<br>
+*.ISO.# (split-ISO)<br>
+<td>/dev_hdd0/PS3ISO<br>
+/dev_usb***/PS3ISO<br>
+/ntfs*/PS3ISO<br>
+/net*/PS3ISO</tr>
+<tr><td><b>PS3</b><br>
+JB folders
+<td>/dev_hdd0/GAMES<br>
+/dev_hdd0/GAMEZ<br>
+<br>
+/dev_usb***/GAMES<br>
+/dev_usb***/GAMEZ<br>
+<br>
+/net*/GAMES<br>
+/net*/GAMEZ</tr>
+<tr><td><b>PS2</b><br>
+CFW: *.ISO, *.BIN.ENC<br>
+HEN: *.BIN.ENC only<td>
+/dev_hdd0/PS2ISO<br>
+<br>
+/dev_usb***/PS2ISO (this copies the content to hdd0)<br>
+/ntfs*/PS2ISO (this copies the content to hdd0)<br>
+/net*/PS2ISO (this copies the content to hdd0)</tr>
+<tr><td><b>PS2 SingStar discs</b><br>**Requires full edition<td>
+/dev_hdd0/PS2DISC<br>/dev_usb***/PS2DISC<br>Extract the PS2 discs as directories into /PS2DISC<br>
+Use /mount.ps2&lt;path> to mount the image as /dev_ps2disc<br>
+Requires a physical PS2 disc to trigger the insert/eject events
+</tr>
+<tr><td><b>PSX</b><br>
+CUE/BIN, IMG/CCD, *.ISO, *.MDF<br>
+<br>
+<sub>CUE/BIN/LSD is supported on Mamba 8.4</li><br>
+(LibCrypt Subchannel Data is supported<br>
+on native file systems: hdd0/usb/ms/sd/cf)</sub>
+<td>
+/dev_hdd0/PSXISO<br>
+/dev_hdd0/PSXGAMES<br>
+<br>
+/dev_usb***/PSXISO<br>
+/dev_usb***/PSXGAMES<br>
+<br>
+/ntfs*/PSXISO<br>
+/ntfs*/PSXGAMES<br>
+<br>
+/net*/PSXISO<br>
+/net*/PSXGAMES</tr>
+<tr><td><b>PSP</b><br>
+*.ISO only<td>
+/dev_hdd0/PSPISO<br>
+/dev_usb***/PSPISO<br>
+<br>
+/dev_usb***/ISO (e.g. connect PSP to USB)<br>
+<br>
+/ntfs*/PSPISO (requires prepISO 1.26 or later)<br>
+<br>
+/net*/PSPISO (use the latest ps3netsrv to mount content)</tr>
+<tr><td><b>DVD</b><br>
+*.ISO, *.IMG, *.MDF<td>
+/dev_hdd0/DVDISO<br>
+/dev_usb***/DVDISO<br>
+<br>
+/ntfs*/DVDISO<br>
+/net*/DVDISO</tr>
+<tr><td><b>BluRay</b><br>
+*.ISO, *.IMG, *.MDF<td>
+/dev_hdd0/BDISO<br>
+/dev_usb***/BDISO<br>
+<br>
+/ntfs*/BDISO<br>
+/net*/BDISO</tr>
+<tr><td>PSN games<br>
+(app_home/PS3_GAME icon is required)<td>
+/dev_hdd0/game<br>
+/dev_usb***/GAMEI<br>
+<br>
+/net*/GAMEI<br>
+/app_home and /dev_hdd0/game/[Game_ID] are mapped to /dev_bdvd<br>
+Note: This directory is read-only.<br>
+</tr>
+<tr><td><b>Package Files</b> (*.pkg)<td>/dev_hdd0/packages<br>
+/dev_usb***/packages<br>
+<br>
+/ntfs*/packages<br>
+/ntfs*/Packages<br>
+/ntfs*/PKG<br>
+/net*/PKG</tr>
+<tr><td>Fake ISO (prepISO)<td>/ntfs*/VIDEO (*.mp4, *.avi)<br>
+/ntfs*/MOVIES (*.mp4, *.avi)<br>
+/ntfs*/MUSIC (*.mp3)<br>
+/ntfs*/THEME (*.p3t)<br>
+/ntfs*/UPDATE (*.PUP)<br>
+/ntfs*/BDFILE (*.*)</tr>
+<tr><td>ROMS<td>
+/dev_hdd0/ROMS<br>
+/dev_usb***/ROMS<br>
+<a href="https://github.com/aldostools/webMAN-MOD/wiki/ROMS-Support">See supported ROMS paths</a><br>
+</tr>
+<table>
+
+SPECIAL NOTES:
+- PS2 ISOs require to be encrypted as .BIN.ENC to play them on HEN. Use [PS2 Classics GUI](https://www.psx-place.com/resources/ps2-classics-gui.638/), [multiMAN](https://store.brewology.com/ahomebrew.php?brewid=24) or [Apollo Save Tool](https://store.brewology.com/ahomebrew.php?brewid=321) to encrypt your PS2 ISOs.
+- Encrypted PS2 games require to be launched through the [PS2 Classics Launcher](https://github.com/aldostools/webMAN-MOD/releases/download/1.47.42/PS2_Classics_Launcher.pkg) (aka. PS2 Classics Placeholder).
+- PSP games require to be launched through the [PSP minis Launcher](https://github.com/aldostools/webMAN-MOD/releases/download/1.47.42/PSP_Minis_Launcher.pkg) or [PSP Remaster Launcher](https://github.com/aldostools/webMAN-MOD/releases/download/1.47.42/PSP_Remasters_Launcher.pkg)
+- ROMS require [RetroArch](https://store.brewology.com/ahomebrew.php?brewid=152) to be installed.
+- Remote ISOs and directories require [ps3netsrv](https://github.com/aldostools/webMAN-MOD/releases/download/1.47.42/ps3netsrv_20220813.zip) ([other platforms available](https://github.com/aldostools/webMAN-MOD/tree/master/_Projects_/ps3netsrv#docker-container))
+- Extracted GAMES and GAMEI files stored on /dev_usb*** cannot be greater than 4GB in size when using a FAT32 partitioned usb device.
+- Extracted GAMES containing .666*** files are not supported. Convert them to ISO or use multiMAN or IRISMAN.
+- Subdirectories are now permitted on remote ps3netsrv version 20220326 or later. Older versions required single letter subdirectories (A, B, C, etc.) or subdirectories with the same name of the ISO.
+
+# Artemis Game Patching Engine
+
+Since build 1.47.41 the Artemis game patching engine is included in the full edition.
+To use the option the Artemis setting must be enabled in /setup.ps3
+
+The cheats or codelist file must be placed into the same directory as the ISO or in /GAMES or /GAMEZ
+The `.ncl` file must be named like the game directory with .ncl appended or like the ISO with the file extension replaced.
+
+NOTE: Configure the file with only the cheats necessary. Otherwise the complete .ncl is executed when Artermis is attached in-game.
+
+Use the [PS3 Artemis Codelist Database](https://ps3.aldostools.org/codelist.html) to configure your game directory.
+
+
+# ISO Files
+
+The ISO file name should include the extension .ISO or .iso (.BIN, .IMG and .MDF are also supported).
+
+For split or multi-part ISOs, the files must be 4GB or smaller. The extension must be: .ISO.# or .iso.# (where # is 0-63).
+All parts are recommended to have the same size, except the last part.
+
+For PSX games it is recommended to include the .CUE or .CCD file for information about the audio tracks.
+The ISO must be MODE2/2352. Other unofficial sector sizes supported are: 2048, 2336, 2448, 2328, 2340, 2368.
+
+For PS2 Classics, the extension must be .BIN.ENC (all caps).
+
+The ISO files stored in exFAT / NTFS need the file .ntfs[***] stored in: `/dev_hdd0/tmp/wmtmp`<br>
+These files are created by webMAN MOD (only for PS3ISO, PSXISO, BDISO, DVDISO) or prepISO (all supported directoriess).
+
+# PS2 Config
+
+The CONFIG can be useful not only to make a PS2 game playable, but also to improve the performance or fix glitches, stuttering, etc.
+
+If the file name of the PS2 ISO contains the game id enclosed in brackets, webMAN MOD will search the PS2CONFIG database copied locally in your system and copy it to the PS2ISO directory, if the ISO doesn't already have one. e.g.
+```
+/dev_hdd0/PS2ISO/My Game 1 (SLES-12345).ISO
+/dev_hdd0/PS2ISO/My Game 2 [SLUS_123.45].iso
+/dev_hdd0/PS2ISO/My Game 3 [SLPM12345].BIN.ENC
+```
+Notice that there is a space before the square bracket or the parenthesis. The game ID must be upper case.
+
+You can disable this feature by unchecking the option `Auto CONFIG` found hidden in `Scan for Content` of `/setup.ps3`
+
+You can setup the CONFIG manually by downloading the file from [https://ps3.aldostools.org/ps2config.html](https://ps3.aldostools.org/ps2config.html) and copying it to the same directory as the ISO with the same file name + `.CONFIG` (in caps). e.g.
+```
+/dev_hdd0/PS2ISO/My Game.iso
+/dev_hdd0/PS2ISO/My Game.iso.CONFIG
+```
+Custom configuration files can be created using the PS2 CONFIG editor included in [ManaGunZ](https://store.brewology.com/ahomebrew.php?brewid=284).
+
+# Multimedia ISO
+
+webMAN MOD detects when a DVDISO or BDISO contains a multimedia directory and selects the corresponding column on XMB (Video, Photo, Music) when the ISO is mounted.
+<table>
+<th>Directory name<td>XMB Column<td>Formats supported by the XMB Player
+<tr><td>/VIDEO<br>/MOVIES<td>Video<td>AVI, MP4 (H.264/MPEG-4), MPEG, MPEG2 PS/TS, WMV, DIVX, AVCHD (.m2ts / .mts)
+<tr><td>/MUSIC<td>Music<td>MP1, MP2, MP3, MP4, WMA, WAV
+<tr><td>/PICTURE<br>/PHOTOS<br>/COMICS<br>/EBOOK<br>/MAGAZINE<td>Photo<td>JPEG, PNG, TIFF, BMP, GIF, MPO (stereoscopic "3D" image).
+</table>
+**The detection is done in this order when the ISO has multiple directories.<br>
+e.g. If the VIDEO directory is detected, the Video column is selected after mounting the ISO.
+
+
+# Covers
+A huge covers pack for webMAN MOD is available [here](https://www.psx-place.com/threads/multiman-cover-pack-v7-30.23748/) thanks to @DeViL303:
+
+UPDATE:
+* [Covers pack for PS3 Games](https://github.com/aldostools/Resources/releases/download/1.0/EP0001-BLES80608_00-COVERS0000000000.pkg)
+* [Covers pack for PSX/PS2 Games](https://github.com/aldostools/Resources/releases/download/1.0/EP0001-BLES80608_00-COVERS00000RETRO.pkg)
+
+To create your own covers it is highly recommended to use [PScoverBOX](https://www.psx-place.com/threads/pscoverbox-1-0-coverbox-generator-for-webman.3186/) by @0_obeWAN
+
+There is also an [another cover tool](https://www.psx-place.com/threads/rudi-rastelli-releases-ps3-cover-tool-v1-1.3676/) by Rudi Rastelli that can be useful
+
+The images for both, PSX and PS2 covers should be squared due the XML being generated with the icon_notation: `WNT_XmbItemSavePS3`
+If the image is too big, too small, too wide or too tall, it will be resized. [PScoverBOX](https://www.psx-place.com/threads/pscoverbox-1-0-coverbox-generator-for-webman.3186/) uses 268x268 pixels.
+
+As the form factor of the covers varies depending on the game platform, the images should ideally be in PNG format and have the blank space filled with transparent pixels to create a square image. PScoverBOX does this automatically.
+
+<img src="https://i.imgur.com/SQ0heBr.png"><p>
+
+<b>Are there any size limitation?</b><br>
+Although images look better in bigger resolutions, they also consume more VSH memory. The images should be made as small as possible if you plan to list a large number of games. e.g. 160x160 or smaller
+
+The width & height must be multiple of 4.
+
+<b>Where should the images be placed?</b><br>
+webMAN MOD uses several locations for reading covers. You should use multiMAN's locations for covers, so they can be recognized by multiMAN, IRISMAN, sman, webMAN and webMAN MOD
+
+## For PS1 & PS2
+```
+/dev_hdd0/game/BLES80608/USRDIR/covers_retro/psx/
+```
+The file name format for PS1 and PS2 is SLUS_123.45_COV.JPG or .PNG (uppercase)
+
+## For PS3
+```
+/dev_hdd0/game/BLES80608/USRDIR/covers/
+```
+
+Other locations for cover files in <TITLE ID>.JPG or .PNG format can be:
+```
+/dev_hdd0//game/BLES80608/USRDIR/covers
+/dev_hdd0/tmp/game_repo/main/covers
+/dev_hdd0/game/NPEA00374/USRDIR/covers
+/dev_hdd0//game/MANAGUNZ0/USRDIR/covers
+/dev_hdd0/GAMES/covers
+/dev_hdd0/GAMEZ/covers
+/dev_hdd0/tmp/wmtmp
+/dev_hdd0/tmp/wmtmp/covers
+```
+
+(The double // in the paths is used intentionally to search in hdd0 when external gameDATA is enabled)
+
+The user can define custom locations with COVERS_PATH in the language file.
+
+The file name format is BLES12345.JPG or BLES12345.PNG (uppercase)
+
+webMAN MOD can also list the covers from an online server hosted FREE of cost to the community by @DeViL303. To use this feature select ONLINE COVERS in `/setup.ps3`
+
+It is highly recommended to install multiMAN's cover pack for faster loading and to reduce server traffic.
+
+## Covers for ISO
+The cover file for `PS1, PS2, PS3, PSP, DVD, BD, ROMS, NTFS` must have the same file name as the ISO but with the file extension changed to `.png` or `.jpg` (lower- or uppercase). The cover file can be stored in the same directory as the ISO or in `/dev_hdd0/tmp/wmtmp`
+```
+<path>/<filename of ISO>.png
+<path>/<filename of ISO>.jpg
+<path>/<TITLE ID of ISO>.JPG or PNG
+/dev_hdd0/tmp/wmtmp/<filename of ISO>.jpg or .png
+/dev_hdd0/tmp/wmtmp/<filename of ISO>.JPG or .PNG
+/dev_hdd0/tmp/wmtmp/covers/<filename of ISO>.jpg or .png
+/dev_hdd0/tmp/wmtmp/covers/<filename of ISO>.JPG or .PNG
+```
+It is recommended to include the [TITLE ID] between square brackets in the file name for faster scanning.
+
+examples:
+```
+/dev_hdd0/PS3ISO/MyGame [BLES12345].jpg
+/dev_hdd0/PSXISO/MyGame [SLUS-12345].jpg
+/dev_hdd0/PS2ISO/MyGame [SLUS_123.45].jpg
+/net0/PSXISO/MyGame.iso.png (can be without .iso too)
+/ntfs1/PSXISO/MyGame.png
+/dev_usb000/PSXISO/MyGame.jpg
+/dev_usb000/PS3ISO/BLES12345.PNG
+```
+
+The covers of exFAT / NTFS games are cached automatically in:
+`/dev_hdd0/tmp/wmtmp`
+
+## For PS2 Classics (.BIN.ENC)
+```
+/dev_hdd0/PS2ISO/<filename>.BIN.ENC
+/dev_hdd0/PS2ISO/<filename>.BIN.ENC.PNG <= Used as ICON0.PNG when the game is mounted
+/dev_hdd0/PS2ISO/<filename>.BIN.ENC.PIC0.PNG <= optional
+/dev_hdd0/PS2ISO/<filename>.BIN.ENC.PIC1.PNG <= optional
+/dev_hdd0/PS2ISO/<filename>.BIN.ENC.PIC2.PNG <= optional
+```
+
+Alternative file names for icons and backgrounds
+```
+/dev_hdd0/PS2ISO/<filename>.PNG <= Used as ICON0.PNG when the game is mounted
+/dev_hdd0/PS2ISO/<filename>.PIC0.PNG <= optional
+/dev_hdd0/PS2ISO/<filename>.PIC1.PNG <= optional
+/dev_hdd0/PS2ISO/<filename>.PIC2.PNG <= optional
+```
+
+<b>The cover files can be recognized by filename or by GameID (i.e "SLUS12345.png")</b><br>
+
+If the TITLE ID is included in the file name of the ISO, the cover is searched for in the same directory or in the centralized repositories.
+If the TITLE ID is not found, the cover is searched for in the same directory as the ISO by file name + .JPG or PNG (.iso extension is optional)
+
+## Remarks
+The covers can be displayed as 3D game cases using <a href="https://github.com/Zarh/ManaGunZ/releases">ManaGunZ</a>.
+
+[PScoverBOX](https://www.psx-place.com/threads/pscoverbox-1-0-coverbox-generator-for-webman.3186/) includes various nice 2D overlays.
