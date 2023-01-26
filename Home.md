@@ -1,0 +1,84 @@
+# webMAN MOD
+
+webMAN MOD is a homebrew plugin for the PlayStation®3 forked from the original webMAN/sMAN by DeanK with many features added.
+
+This application provides extended services for the PS3 console like a web server, an ftp server, a file manager, netiso support, ntfs support, gamepad emulation, ps3mapi, tasks automation, a memory debugger and more.
+
+<img src="https://raw.githubusercontent.com/aldostools/webMAN-MOD/master/README.png" width="800">
+
+Our goal is to create an all-in-one plugin that includes many of the features available by the PS3 modding scene in an easy and intuitive way. webMAN MOD is the result of the hard work of several users, developers and artists that collaborated with development, knowledge, resources, feedback & ideas.
+
+# Background History
+
+Following the PS3 jailbreak in 2010, an [open source backup manager](https://github.com/moh-sakhaii/Moh-s-Open-manager) was released to the community allowing users to copy and mount PS3 games directly on a jailbroken console. Several forks were released to the public; most of them with minimal changes. Among them [multiMAN](https://github.com/twinaphex/multiman-slim) and [Iris Manager](https://github.com/Estwald/irismanager-4-x) stood out among the rest due their graphical interfaces, integrated ftp servers, file managers and other new features.
+
+Many companies found this was a new niche and tried to monetize this emerging market. A group by the name of Cobra Team developed an infamous USB dongle for FW 3.55 (and later ODE) that added outstanding features like ISO support, backups from recordable media discs, playing from network storage, etc. To complete their product they contacted [DeanK](http://multiman.deanbg.com) to develop a custom version of multiMAN that would take advantage of their payload. In 2012, multiMAN Cobra Manager (aka. mmCM) was released along with [multiMAN 4.x](https://store.brewology.com/ahomebrew.php?brewid=24). During this process, DeanK gained a lot of experience with the [Cobra API](https://github.com/aldostools/webMAN-MOD/blob/master/cobra/cobra.h); although the payload itself was kept a secret for the time being.
+
+In 2013, the 4.x keys were leaked and [flat_z](https://twitter.com/flat_z) with the help of other developers disclosed how to create payable custom PSP minis and PS2 Classics for CFW. Cobra-USB/ODE lost most of their competitive advantages and retired from the market. Months later STLcardsWS -from [PSX-PLACE](https://www.psx-place.com/threads/about-cobra-v7-xx-cfw-the-dongle-less-cobrausb.2389/)- contacted the Cobra Team for an interview and asked them why not release the source code now that the product was not longer profitable. Cobra Team agreed and released a raw version of [Cobra-USB 6.0](https://github.com/Joonie86/CobraUSB/tree/master/USB). After the first source code release, U$er then was able to create a plugin system out of the source. Weeks later, in november 2013, the lead programmer released a cleaned-up version of the [source code for Cobra 7.0](https://github.com/Joonie86/Cobra-7.00) along with the first <a title="based on CFW 4.46 Rogero">4.46 CFW Cobra</a> *dongle-less* and as bonus enables new features like boot plugins and NTFS ISO support making use of the [NTFS library](https://github.com/Estwald/libntfs_ext) developed by [Estwald](https://github.com/Estwald), the author of Iris Manager.
+
+With many <a title="4.46 Rogero, Habib, Ferrox, MLT, Rebug">CFWs on 4.46 with Cobra support</a> available and a lot of information included in the source code released, a new revolution began in the PS3 modding scene, starting with the development of custom plugins like webMAN. Rebug Team released subsequent versions of the [Cobra payload](https://github.com/Joonie86/Cobra-7.3) merging the improvements from several developers like Habib, NzV, KW, DeanK and <a title="aldostools, Joonie, Haxxxen, Evilnat, Alexander, TheRouletteBoi, Bguerville, rancid-0, OsirisX">many others</a>. Now it's maintained by [Evilnat](https://github.com/Evilnat/Cobra-PS3).
+
+DeanK with his vast experience in GUI & Cobra API, initially developed 2 plugins: an [ftp server](https://deanbg.com/ftp_server.sprx) and a [web server](https://deanbg.com/web_server.sprx) that allowed mounting games directly from XMB. The idea was clever & simple: generate an XMBML menu with links to the games and the local web server would receive the request to mount the selected game. Later to reduce memory usage, both plugins were merged into a single open source plugin called "webftp_server" -or best known as [webMAN](https://www.deanbg.com/webMAN_1.4x). And more recently [sMAN](https://www.deanbg.com/sMAN_1.x)
+
+Other developers like [M@tsumot0](https://github.com/matsumot0) and [zar](https://github.com/zarh) developed a fork with localization for [23 languages](https://github.com/aldostools/webMAN-MOD/tree/master/_Projects_/updater/pkgfiles/USRDIR/lang) and support for IDPS/PSID spoofing. It was named webMAN-MOD. [aldostools](https://github.com/aldostools) joined the team adding new features -some of them making use of the new features in the  then recently open sourced Cobra payload- and merging the contributions from other developers shaping up the software product that we have today.
+
+# Supported FW versions
+- Support on all custom firmwares with [Cobra](https://github.com/Evilnat/Cobra-PS3/tree/master/8.3) feature enabled (ver 4.46-[4.89 CEX](https://www.brewology.com/?p=4661), DEX & DECR)
+- Support on [REBUG firmware](https://mega.nz/folder/BVkghApB#A1D4MvJinaOCLoqUfxsFGw) with Cobra feature disabled (ver 4.84.2-4.86.1 CEX, DEX & DECR) 
+- Support on REBUG firmware with [Mamba](https://github.com/aldostools/mamba) loaded via boot_plugins_nocobra_kernel.txt (ver 4.86.1 CEX & 4.84.2 DEX) 
+- Support on [PS3HEN](https://www.brewology.com/?p=4576) on 4.82-4.84 OFW CEX & DEX and 4.84-4.89 HFW
+- Support on classic custom firmware with [Mamba](https://github.com/aldostools/mamba) loaded via [IRISMAN](https://github.com/aldostools/IRISMAN/releases) (ver 3.41-4.89 CEX, DEX & DECR)
+- Support on classic custom firmware with Mamba/PRXLoader (ver 3.41-4.89 CEX, DEX & DECR)
+- Support on classic custom firmware with PRXLoader (ver 3.41-4.89 CEX, DEX & DECR)
+
+- All PS3 Models (including all fat, Slim 20xx, 21xx, 25xx, 3xxx & SuperSlims 4xxx) are supported via [PS3HEN payload](http://ps3xploit.com)
+- All PS3 Models capable of downgrading to 3.56 or lower are supported via [BGToolset](http://ps3xploit.net/bgtoolset) or the old [PS3Xploit Flash Writer](https://github.com/ps3xploit/flash-writer)<br>
+  These include all fat, Slim 20xx, 21xx and certain 25xx models (which require [Minimum Version Checker](https://www.psx-place.com/resources/minverchk-minimum-version-checker.610/) or [BGToolset](http://ps3xploit.net/bgtoolset) to confirm).<br>
+  See *[http://www.psdevwiki.com/ps3/SKU_Models](http://www.psdevwiki.com/ps3/SKU_Models)* for CFW compatibility.
+
+# How to build
+
+Requirements for Windows:
+- git, clone this repository with the following command: *git clone https://github.com/aldostools/webMAN-MOD.git*
+- Official PS3 SDK v3.40 or 4.00 complete leaked version (or later), you will have to find this yourself, google is your friend.
+- GCC (for Windows [MinGW](http://sourceforge.net/projects/mingw) with mingw32-base will be fine) or [Cygwin (x86/x64)](https://cygwin.com/install.html)
+- [Open Source PSL1GHT SDK](https://github.com/Estwald/PSDK3v2) to compile [prepISO](https://github.com/aldostools/webMAN-MOD/tree/master/_Projects_/prepISO), [PKG/ROM Launcher](https://github.com/aldostools/webMAN-MOD/tree/master/_Projects_/pkglaunch) and the [PKG Installer](https://github.com/aldostools/webMAN-MOD/tree/master/_Projects_/updater/source)
+
+Requirements for GNU/Linux:
+- An x86 linux distribution, Fedora 20 is tested working
+- git, clone this repository with the following command: *git clone https://github.com/aldostools/webMAN-MOD.git*
+- Official PS3 SDK v400.001 leaked version (or later)
+- Official Cell OS Lv-2 leaked toolchain (a 4.1M patched GCC 4.1.1 version)
+- wine for the missing linux tools
+- A compiled [Scetool](https://github.com/aldostools/webMAN-MOD/blob/master/scetool.exe) binary, [ps3 keys](https://github.com/aldostools/webMAN-MOD/tree/master/data)
+- [Open Source PSL1GHT SDK](https://github.com/Estwald/PSDK3v2) to compile [prepISO](https://github.com/aldostools/webMAN-MOD/tree/master/_Projects_/prepISO), [PKG/ROM Launcher](https://github.com/aldostools/webMAN-MOD/tree/master/_Projects_/wm_url_launcher) and [PKG Installer](https://github.com/aldostools/webMAN-MOD/tree/master/_Projects_/updater/source)
+
+***
+
+[@rhynec](https://github.com/rhynec?tab=repositories) has prepared two github repos which provide pre-compiled PSL1GHT toolchains:
+- [SDK-Mirror](https://github.com/PS3SDK-Misc/SDK-Mirror): Mirrored and re-packaged pre-compiled toolchains from various authors.
+- [SDK-Build](https://github.com/PS3SDK-Misc/SDK-Build): Automated builds of the PSL1GHT toolchain, with the psdk variant meant as a re-creation of PSDK3v2 for Linux (using gcc 4), and the ps3dev-latest variant being a working build of latest ps3dev sources (using an older commit to PSL1GHT, since newer commits seems to break builds).
+
+[@bucanero](https://github.com/bucanero/ps3toolchain) also has prepared a [ps3l1ght SDK toolchain repo](https://github.com/bucanero/ps3toolchain) for Linux and Mac.
+
+# Troubleshooting
+
+The first thing that you always should try when a bug is found in webMAN MOD is to **update to the latest build** using the online updater in `webMAN Games` > `webMAN Setup` > `Update webMAN MOD` > `Install`
+
+If that doesn't fix the issue, then go to the [webMAN MOD releases page](https://github.com/aldostools/webMAN-MOD/releases)
+Download one or 2 previous versions (e.g. .38, .37, .34, etc.) just in case the latest build has some issues. It is recommended to uninstall the current version before installing a previous build.
+
+NOTE: The latest builds are constantly updated every time a new commit is published. It's recommended to update only if you need a new feature or have issues with your current build.
+
+If the issue is still present in the previous builds, the issue could be caused by other elements:<br>
+1- It could be a bad configuration or corrupted. Try deleting `/dev_hdd0/tmp/wm_config.bin` and configure it again in `/setup.ps3`<br>
+2- Other plugins or mods could be preventing the proper operation of webMAN MOD<br>
+Remove any other plugins from `/dev_hdd0/boot_plugins.txt` and test again without them loaded.<br>
+3- Mods to the system files done by users or homebrews often cause issues (a fresh FW update is usually suggested)<br>
+4- Some issues could be related with external devices (disk, USB enclosure, cable, network, power, etc) or internal failures. Test moving the games to the internal disk or try replacing the external devices.<br>
+5- Ask for help in [PSX-PLACE forums](https://www.psx-place.com/forums) or open an issue reporting the bug. Include details about your current settings, game path and operating environment (HEN / CFW, CEX / DEX, FW version, PS3 model).
+
+# Donations
+
+💡 If you like webMAN MOD, then feel free to contribute with a *small donation*, I'd really appreciate it!
+   [https://www.paypal.me/aldostools](https://www.paypal.me/aldostools) (Funds are mainly to cover the high server costs)
